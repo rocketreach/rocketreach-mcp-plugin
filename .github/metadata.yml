@@ -3,3 +3,4 @@ artifact: N/A
 build: N/A
 installed_to: N/A
 pr-tests: EXEMPT
+infosec-criticality: N/A
