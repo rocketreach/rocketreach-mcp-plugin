@@ -67,6 +67,8 @@ if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", name):
     errors.append(f"name {name!r} must be up to 64 ASCII letters, digits, _ or -")
 if not manifest.get("description") or len(manifest["description"]) > 1024:
     errors.append("description is required and must be 1,024 characters or fewer")
+if len(manifest.get("keywords", [])) > 25:
+    errors.append(f"keywords has {len(manifest['keywords'])} entries; OpenAI allows 25")
 for field, url in (("homepage", manifest.get("homepage")), ("author.url", manifest.get("author", {}).get("url"))):
     if url is not None and not str(url).startswith("https://"):
         errors.append(f"{field} must be an HTTPS URL")
