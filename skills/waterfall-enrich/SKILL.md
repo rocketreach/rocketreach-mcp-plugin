@@ -64,7 +64,7 @@ Pick the type per person, as step 4 does. When a run uses more than one type, th
 **Also say in the plan, when they apply:**
 - With only `standard_lookup` credits, RocketReach can't fill phones.
 - A charged lookup also uses 1 `person_export` credit, if the user's plan issues them.
-- A type's balance is lower than the lookups planned for it.
+- A type's balance is lower than the lookups planned for it (for a new list, the number of people on it).
 - The names came from the other provider's search rather than the user's own list. Add: "your agreement with [Provider] may limit using its data elsewhere."
 - Apollo's or Lusha's own partner waterfall is on. Check with Apollo's `apollo_users_api_profile` (`include_waterfall_capability`) or Lusha's `waterfall_status_get`. If those tools aren't available, skip this check. If it's on, the user chooses: keep it, or skip it for this run and let RocketReach fill the gaps.
   - **Apollo:** run its standard lookup, without saving the choice.
