@@ -23,7 +23,7 @@ Run these checks before asking the user anything:
   - **Results already in the conversation or a shared file:** use them as-is. Don't call the other provider again.
   - **New list:** the other provider hasn't run yet. It runs only after the user confirms the plan (step 4). If several providers are connected, ask which one goes first.
 - **Check each person.**
-  - Each needs a LinkedIn URL, an email, or a name plus company. Skip anyone who doesn't, and list them in the plan so the user can add the missing details.
+  - Each needs a LinkedIn URL, a name plus company, or an email the user supplied (not one the other provider found; see step 4). Skip anyone who doesn't, and list them in the plan so the user can add the missing details.
   - Drop duplicate people.
 - **Check the size.** For more than about 500 people, suggest the RocketReach API or a bulk upload instead, because MCP lookups are rate-limited.
 
@@ -59,10 +59,12 @@ For a new list, the plan covers both steps, because the gaps aren't known yet:
 | Phones | `phone_lookup` (`premium_lookup`) | An A/A- phone (premium: email or phone) |
 | Both | `premium_lookup` (`phone_lookup`) | An A/A- email or phone (phone: phone only) |
 
+Pick the type per person, as step 4 does. When a run uses more than one type, the plan lists each with its lookup count and balance, for example "Standard: 14 lookups (800 left). Phone: 9 (150 left). Premium: 8 (1,240 left)." For a new list, where the counts aren't known yet, name each type the run might use, with its balance.
+
 **Also say in the plan, when they apply:**
 - With only `standard_lookup` credits, RocketReach can't fill phones.
 - A charged lookup also uses 1 `person_export` credit, if the user's plan issues them.
-- The balance is lower than the number of gaps.
+- A type's balance is lower than the lookups planned for it.
 - The names came from the other provider's search rather than the user's own list. Add: "your agreement with [Provider] may limit using its data elsewhere."
 - Apollo's or Lusha's own partner waterfall is on. Check with Apollo's `apollo_users_api_profile` (`include_waterfall_capability`) or Lusha's `waterfall_status_get`. If those tools aren't available, skip this check. If it's on, the user chooses: keep it, or skip it for this run and let RocketReach fill the gaps.
   - **Apollo:** run its standard lookup, without saving the choice.
