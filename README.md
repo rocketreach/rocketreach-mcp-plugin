@@ -160,7 +160,7 @@ The [Gemini CLI extensions gallery](https://geminicli.com/extensions/) finds thi
 ChatGPT picks up tool changes from the MCP server on its own. Skills and listing text (the `interface` block in `.codex-plugin/plugin.json`) reach ChatGPT only through a package upload:
 
 1. Bump `version` in `.codex-plugin/plugin.json`, or set `VERSION` when you build. OpenAI rejects a version that matches the published one.
-2. Run `./scripts/build-openai-zip.sh`. It checks the manifest against OpenAI's listing limits and writes `dist/rocketreach-openai-<version>.zip`.
+2. Run `./scripts/build-openai-zip.sh`. It checks the manifest against OpenAI's listing limits and writes `dist/rocketreach-openai-<version>.zip`. The ZIP's manifest takes the name OpenAI gave the existing plugin (`app-6a468a78894081919919e148c11638cf`), since OpenAI rejects any other name. The repo keeps `rocketreach`, which Codex uses as the skill prefix.
 3. In platform.openai.com, open Plugins → RocketReach, select **Upload plugin to make changes**, and upload the ZIP.
 
 ## License

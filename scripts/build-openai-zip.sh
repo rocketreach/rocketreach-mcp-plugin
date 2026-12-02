@@ -9,6 +9,11 @@
 # OpenAI only needs the version to differ from the published one. VERSION changes
 # the ZIP's copy of the manifest, not the file in the repo.
 #
+# OpenAI also rejects a ZIP whose manifest name doesn't match the name it gave the
+# existing plugin ("Plugin name must match the existing plugin"), so the ZIP's copy
+# gets OPENAI_PLUGIN_NAME. The repo keeps "rocketreach", which Codex uses as the
+# skill prefix (/rocketreach:<skill>). Set OPENAI_PLUGIN_NAME to override it.
+#
 # The ZIP uses OpenAI's Codex package format: .codex-plugin/plugin.json, .mcp.json,
 # skills/ and the icon in assets/. It leaves out the root mcp.json, which is
 # Cursor's MCP config. OpenAI reads a root mcp.json automatically in some package
@@ -26,11 +31,13 @@ mkdir -p "$stage/.codex-plugin" dist
 cp .mcp.json LICENSE README.md "$stage/"
 cp -R skills assets "$stage/"
 
+openai_plugin_name="${OPENAI_PLUGIN_NAME:-app-6a468a78894081919919e148c11638cf}"
+
 # Validate against OpenAI's submission limits and write the staged manifest.
-version="$(python3 -I - "$stage/.codex-plugin/plugin.json" "${VERSION:-}" <<'PY'
+version="$(python3 -I - "$stage/.codex-plugin/plugin.json" "${VERSION:-}" "$openai_plugin_name" <<'PY'
 import json, os, re, sys, unicodedata
 
-out_path, version_override = sys.argv[1], sys.argv[2]
+out_path, version_override, name_override = sys.argv[1], sys.argv[2], sys.argv[3]
 errors = []
 
 # interface.category values OpenAI accepts (plugin_category_unknown).
@@ -49,6 +56,8 @@ def luminance(hex_color):
 manifest = json.load(open(".codex-plugin/plugin.json"))
 if version_override:
     manifest["version"] = version_override
+if name_override:
+    manifest["name"] = name_override
 version = manifest.get("version", "")
 if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", version):
     errors.append(f"version {version!r} is not a semantic version")
