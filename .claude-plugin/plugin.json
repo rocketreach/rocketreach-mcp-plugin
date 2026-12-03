@@ -2,7 +2,7 @@
   "name": "rocketreach",
   "displayName": "RocketReach",
   "version": "0.3.0",
-  "description": "Find the right people and companies with rich search and buyer signals, access verified emails, phone numbers, and social profiles, and enrich accounts with the one-click RocketReach MCP server integration for Claude Code and Cowork.",
+  "description": "Find the right people and companies with rich search and buyer signals, access verified emails, phone numbers, and social profiles, and enrich accounts with the one-click RocketReach MCP server integration for Claude Code and Cowork. Data from publicly available web pages, predictive internal technology, and vetted third-party providers. Processed on the basis of RocketReach's commercial interests in providing the database and customers' legitimate business interest in using it for lawful purposes, such as sales, marketing and recruitment. Opt out at rocketreach.co/remove-profile or privacy@rocketreach.co.",
   "author": {
     "name": "RocketReach",
     "url": "https://rocketreach.co"
