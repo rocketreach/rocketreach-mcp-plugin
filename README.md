@@ -91,6 +91,12 @@ The RocketReach MCP server (`https://mcp.rocketreach.co/mcp`) uses OAuth, so no 
 
 Lookups that enrich a person or company consume RocketReach credits, as does verifying an email address. Claude and ChatGPT ask you to confirm before running them. Gemini CLI asks too, unless you started it with `--yolo` or chose an always-allow option for the tool or server. Cline asks before each MCP tool call unless you auto-approve that tool or turn on the **Use MCP servers** auto-approve setting, which approves every MCP tool. Cursor can run them without asking, depending on your auto-run settings.
 
+## Data sources, legal basis and opt-out
+
+RocketReach obtains professional contact data from publicly available web pages, predictive internal technology, and vetted third-party providers. We process this data on the basis of RocketReach's commercial interests in providing the database and our customers' legitimate business interest in using such data for lawful purposes, such as sales, marketing and recruitment. We send privacy notices to individuals where required.
+
+Anyone listed in RocketReach can remove their profile at [rocketreach.co/remove-profile](https://rocketreach.co/remove-profile) or by emailing [privacy@rocketreach.co](mailto:privacy@rocketreach.co). Removals apply across all RocketReach products, including this plugin.
+
 ## Tools
 
 | Tool | What it does | Credits |
