@@ -137,7 +137,7 @@ These skills build on the RocketReach MCP tools above and are invoked as `/rocke
 ├── .codex-plugin/      # Codex and ChatGPT plugin manifest
 ├── .cursor-plugin/     # Cursor plugin + marketplace manifests
 ├── .githooks/          # Local secret-scanning pre-commit hook
-├── .github/            # Repo config (CODEOWNERS, metadata, PR template, renovate)
+├── .github/            # CODEOWNERS
 ├── assets/             # Brand assets (logomark, 400×400 PNG logo for directory listings)
 ├── scripts/            # install-hooks.sh (git hook setup), build-openai-zip.sh (ChatGPT package)
 ├── skills/             # Agent Skills, invoked as /rocketreach:<skill-name>
