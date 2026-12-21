@@ -41,8 +41,8 @@ Examples:
    - Current employer industry → company_industry
    - Current employer size → company_size
    - Reachable by → contact_method ("work email", "direct dial", "mobile", "office phone", "personal email"; comma-separate to require all, pipe-separate for any). Add it only when the user says how they want to reach people.
-   - Timing → job_change_signal, company_job_posting_signal, company_news_signal or company_intent. The signal fields take a `::window` suffix, for example "Sales Roles::three_months".
-   - Healthcare → health_npi, health_specialization, health_license, health_credentials
+   - Timing → job_change_signal, company_job_posting_signal, company_news_signal or company_intent. The signal fields take a `::window` suffix, for example "Sales Roles::three_months". company_intent works only on plans with intent data, and only for topics selected in the account's intent settings, spelled exactly as they appear there.
+   - Healthcare → health_npi, health_specialization, health_license, health_credentials. These work only on plans with healthcare data.
    - Free-text → keyword
 
    For companies (company_search):
@@ -53,6 +53,7 @@ Examples:
    - Tech stack → techstack
    - Competitors (domains) → competitors
    - Other signals → keyword, company_tag
+   - Purchase intent → intent. First call company_search with intent as the only filter, page_size 1. Next to other filters, a topic the account can't use is dropped without a warning, and the list comes back unfiltered. If the test fails, leave intent out and follow the paid-filter steps in step 3.
 
    Use exclude for any "but not X" patterns.
 
@@ -62,6 +63,12 @@ Examples:
    - order_by: relevance.
 
    No credits consumed.
+
+   **If a search with a paid filter fails,** the account most likely can't use that filter. Don't drop it and carry on. Tell the user which filter it was, then ask before searching without it:
+   - Purchase intent: the plan may not include intent data, or the topic isn't selected on the account. Access is on the Ultimate and Custom plans. Offer a hiring, news or job-change signal instead.
+   - Healthcare: healthcare search is a paid feature. Offer current_title and skills instead.
+
+   Then say above the list which request was not checked.
 4. **Show the list first, then offer to enrich it if it is a person list.** Present the results as a table using the templates below. Do NOT auto-run lookups on everyone - that spends credits. Ask the user which people (or how many) they want verified contact info for, tell them the cost (1 lookup credit per person, plus 1 person_export credit each if their plan has them), and confirm the credit type if multiple are active. Then look up just those. Use person_lookup for one person. For several, call bulk_person_lookup once with each selected profile ID (up to 100 per call). It returns `status: pending` with an `rr_request_id`. Poll check_person_status with that `rr_request_id` every 3–5 seconds (respect `retry_after_seconds`) for up to 60 seconds, then show the resolved contacts and list any still pending so the user can check back.
 
 ## Output - Person List

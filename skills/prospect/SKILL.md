@@ -42,7 +42,7 @@ If the description is too vague to search well, ask 1-2 quick questions to clari
    - Company Size → company_size (ranges such as 200-1000)
    - Company Revenue → company_revenue
    - Reach by → contact_method ("work email", "direct dial", "mobile", "office phone", "personal email"; comma-separate to require all, pipe-separate for any)
-   - Timing → job_change_signal, company_job_posting_signal, company_news_signal or company_intent
+   - Timing → job_change_signal, company_job_posting_signal, company_news_signal or company_intent. company_intent works only on plans with intent data, and only for topics selected in the account's intent settings, spelled exactly as they appear there.
 
    The management_levels, department, and company_industry fields match exact stored values only. For each one you use, call list_filter_values with the field and one or two key words from the ICP, then pass the returned `value` exactly. A guessed value silently narrows the search or empties it, so if nothing matches, tell the user and offer the closest returned values before searching. A word like "SaaS" or "startup" is not a stored industry: say which values you used in its place. Signal values need a `::window` suffix, for example `Sales Roles::three_months`. No credits consumed. Pass `location` as free text (a city, state, country, or zip code) without a lookup.
 
@@ -63,6 +63,8 @@ If the description is too vague to search well, ask 1-2 quick questions to clari
    - Partial - the person matches the filters but has no work email or phone on file, or the title is a loose match.
 
    If the ICP has a timing signal, run the same search once more with the signal filter added, and put the people it returns first within each tier. Give every row a short reason.
+
+   If that search fails with company_intent, keep the ranking without intent. Say intent could not be checked because the plan may not include intent data or the topic isn't selected on the account, that access is on the Ultimate and Custom plans, and offer another timing signal. Never say these people or companies are showing intent.
 5. **Preview Candidates and ask who to enrich.** Present the ranked candidates using the preview template below, with the total number of matches and the filters used. Then ask which people to look up, by row number, "top N" or "all", with a default of the top 10. Restate the credit cost:
    - Each person looked up consumes 1 lookup credit when contact data is found (+ 1 person_export credit if issued). Your current balance: [N] lookup credits available.
    - Pause for confirmation. Do not consume credits before the user responds.
