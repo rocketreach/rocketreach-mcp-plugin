@@ -33,17 +33,18 @@ Signals that often fit:
 ## Workflow
 
 1. **Check the account.** Call `account` once and note `credit_model` and the lookup balance.
-   - On a Universal Credits account (`credit_model: universal`), every search that returns results is charged. Before any search, work out the number of searches from step 3 to step 6 (usually 2 to start, 1 per extra signal, 1 to 2 for a new leader and 1 to 2 for buyers), tell the user that number and their balance, offer to drop a signal to lower it, and wait for a yes.
+   - On a Universal Credits account (`credit_model: universal`), every search that returns results is charged. Before any search, work out the number of searches from step 2 to step 6 (usually 2 to start, 1 per extra signal, 1 to test an intent topic, 1 to 2 for a new leader and 1 to 2 for buyers), tell the user that number and their balance, offer to drop a signal to lower it, and wait for a yes.
    - On a legacy account, searches are normally included in the plan; go straight on.
 2. **Turn the description into filters.** Use `company_search` fields: `industry`, `employees`, `location`, and `revenue`, `total_funding` or `techstack` when asked. Call `list_filter_values` for `industry` and for each signal field, and pass the returned `value` exactly. Signal values need a window, for example `Funding::three_months` or `Marketing Roles::three_months`.
    For a list of domains, resolve them to company IDs with `company_search` on `domain`, drop any returned company whose domain does not match, and use `id` in place of the filters.
+   If purchase intent is one of the signals, test the topic now: call `company_search` with `intent` as the only filter, `page_size: 1`. Intent works only on plans with intent data, and only for topics selected in the account's intent settings, spelled exactly as they appear there. Never skip this: next to other filters, a topic the account can't use is dropped without a warning, so every account looks like a match.
+   If the test fails, leave intent out. Say the plan may not include intent data or the topic isn't selected on the account, that access is on the Ultimate and Custom plans, and offer another signal.
 3. **Count the accounts that fit.** Run `company_search` with the fit filters only, `page_size: 1`, and note the total. This is the number every signal is compared with.
 4. **Run the lead signal.** Add the lead signal, `page_size: 100`, and keep the company IDs. Pick the signal the user cares about most as the lead, or the one likely to be rarest.
    - More than 100 accounts: shorten the window or tighten the fit filters rather than paging through hundreds.
    - None: widen the window once, tell the user, then try the next signal as the lead.
-   - Same total as step 3: the filter had no effect. Do not report the signal as fired. This happens when a purchase-intent topic is not recognized; say the topic could not be checked and leave it out.
+   - Same total as step 3: the filter may have had no effect. Do not report the signal as fired; say it could not be checked and leave it out.
 5. **Check every other signal against that list, one signal at a time.** Call `company_search` with `id` set to the IDs from step 4 plus one signal, `page_size: 100`. The companies returned are the ones where it fired.
-   - Purchase intent that comes back for every account on the list was probably ignored, not matched. Rerun it with a made-up topic: if the total is the same, the filter had no effect, so say intent could not be checked and leave it out.
    - Never put two signals you want to tell apart in one filter. Values inside one filter are OR'd, so the result does not say which one fired. Values in two different filters are AND'd.
    - A new leader is a people signal: call `person_search` with `company_id` set to the list, the buyer's `department` and `management_levels`, and `job_change_signal: ["Company Change::three_months"]`, then again with `["Promotion::three_months"]` if promotions count. Use the returned employer IDs. Keep a person only if their title fits the buyer.
    - To break ties, rerun the lead signal against the list with a shorter window, such as `Funding::one_month`.
