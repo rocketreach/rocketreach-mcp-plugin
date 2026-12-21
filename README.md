@@ -123,7 +123,7 @@ These skills build on the RocketReach MCP tools above and are invoked as `/rocke
 
 | Skill | Description |
 | --- | --- |
-| [`enrich-person`](skills/enrich-person/SKILL.md) | Look up a person's profile by name, email, phone, LinkedIn URL, NPI number, or name + employer. Returns their profile and verified contact info (emails, phones). |
+| [`enrich-person`](skills/enrich-person/SKILL.md) | Look up one person, or enrich a list, CSV or spreadsheet of people, by LinkedIn URL, name + employer, email, phone, NPI number or RocketReach ID. Returns each profile and verified contact info (emails, phones); a list comes back as the same rows with contact columns added, after a preview of what is on file and one confirmation. |
 | [`enrich-company`](skills/enrich-company/SKILL.md) | Look up a company profile by name, domain, LinkedIn URL, or ticker symbol. Returns a complete company profile including domain, employee size, location, revenue, industry, and other firmographic details. |
 | [`build-list`](skills/build-list/SKILL.md) | Build a list of people or companies by filtering on title, seniority, department, industry, company size, location, and more. Returns a structured table you can export. |
 | [`prospect`](skills/prospect/SKILL.md) | Describe your ideal customer in plain English and get a ranked table of decision-makers with verified contact data. |
