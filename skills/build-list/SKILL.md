@@ -40,6 +40,8 @@ Examples:
    - Location → location
    - Current employer industry → company_industry
    - Current employer size → company_size
+   - Reachable by → contact_method ("work email", "direct dial", "mobile", "office phone", "personal email"; comma-separate to require all, pipe-separate for any). Add it only when the user says how they want to reach people.
+   - Timing → job_change_signal, company_job_posting_signal, company_news_signal or company_intent. The signal fields take a `::window` suffix, for example "Sales Roles::three_months".
    - Healthcare → health_npi, health_specialization, health_license, health_credentials
    - Free-text → keyword
 
@@ -76,12 +78,14 @@ Show exactly what was searched on so the user can verify:
 
 ### Results (people)
 
-| # | Name | Title | Company | Location |
-| --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
+Showing [N] of [total] matches (`pagination.total`).
 
-Person Search returns preview fields only (name, current_title, current_employer, location, and the RocketReach profile ID). LinkedIn URL is not part of the search preview — it comes back from person_lookup at enrichment.
+| # | Name | Title | Company | Location | Work email on file | Phone on file |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | | | | | Yes / No | Yes / No |
+| 2 | | | | | Yes / No | Yes / No |
+
+Person Search returns preview fields only (name, current_title, current_employer, location, and the RocketReach profile ID), plus a teaser that shows whether a work email (`professional_emails`) or phone (`phones`) is on file. On file is not verified: the address, number and grade come back only from person_lookup. LinkedIn URL is not part of the search preview — it comes back from person_lookup at enrichment.
 
 ## Output - Company List
 
