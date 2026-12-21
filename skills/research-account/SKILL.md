@@ -38,7 +38,7 @@ If no product or roles are given, ask once: "What do you sell, or which team do 
 4. **Check timing signals.** Call `company_search` with `id` set to the company and one signal filter at a time, `page_size: 1`. A returned company means the signal fired in that window. Check:
    - Hiring in the buying department: `job_posting_signal` with the matching category, for example `Sales Roles::three_months` or `Information Technology Roles::three_months`.
    - Company news: first one call with `news_signal` set to `["Funding::one_year", "Executive Hire::three_months", "Executive Departure::three_months", "Mergers & Acquisitions::six_months", "Increases Headcount::three_months", "Launches Product::three_months"]`. These are OR'd, so if it returns the company, check each value on its own to say which fired. If it returns nothing, skip them all.
-   - Purchase intent: `intent` only if the user names a topic.
+   - Purchase intent: `intent` only if the user names a topic. If the company comes back, repeat the call with a made-up topic. If the company comes back again, the filter was ignored, so say intent could not be checked and leave it out of the brief and the openers. Never report intent without this second check.
    Signal categories need the `::window` suffix. A signal that doesn't fire means RocketReach has no record of it in that window, not that it didn't happen; say "none found".
 5. **Find the buying group.** Map the user's focus to `department` and `management_levels` values with `list_filter_values`, then call `person_search` with `company_id`, those filters and `page_size: 25`.
    - Run a second `person_search` with `department: ["C-Suite"]` when the buyer is an executive or the first search returns fewer than 5 people.
