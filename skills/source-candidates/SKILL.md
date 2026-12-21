@@ -35,7 +35,7 @@ If the brief is missing the role or the location, ask for both in one question.
    - Seniority or function → `management_levels` or `department`. These, and `company_industry`, match stored values only: call `list_filter_values` first and pass the returned `value` exactly.
    - Experience → `years_experience` as a minimum only, for example `5+`.
    - Education → `degree` or `major`, only when the role requires it. Don't filter on `school`.
-   - Clinical roles → `health_specialization`, `health_license` or `health_credentials`.
+   - Clinical roles → `health_specialization`, `health_license` or `health_credentials`. These work only on plans with healthcare data, so tell the user that in the brief.
    - Companies to look in → `current_employer`, `previous_employer` (past only) or `employer` (either). Companies to leave out → `exclude`.
    - Reachable by → `contact_method`: `personal email|mobile` for either, `personal email,mobile` for both.
 
@@ -45,6 +45,7 @@ If the brief is missing the role or the location, ask for both in one question.
 
    Say how many searches the plan needs (usually two to five), then wait for a yes. On a Universal Credits account (`credit_model: universal`), say that each search that returns results is charged. On a legacy account searches normally cost nothing, though some plans may charge for them. Ask again before going past that number, reruns and extra spellings included.
 3. **Search the must-haves.** Call `person_search` with every must-have, `contact_method` if the user gave one, `page_size` set to the number asked for and `order_by: relevance`. Note `pagination.total` and report it as how many people match.
+   - A search with a healthcare filter fails: the account most likely has no healthcare data. Say so, say that healthcare search is a paid feature, and offer to search on `current_title` and `skills` instead. Wait for a yes, then mark the specialization, license and credentials "To confirm". Never present that list as checked for them.
    - Far more than asked for: suggest a nice-to-have to make required.
    - Fewer than asked for: say which filter is probably narrowing the list and offer one change, such as a wider radius, another title or one skill made optional. Don't loosen a must-have without asking.
 4. **Order the list.** Repeat the search once for each nice-to-have that has a filter, with that filter added. Merge the results by profile ID, put people who meet more requirements first, then closer title matches, and trim to the number asked for. Never order by anything outside the brief.
