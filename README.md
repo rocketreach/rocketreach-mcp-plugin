@@ -127,7 +127,7 @@ These skills build on the RocketReach MCP tools above and are invoked as `/rocke
 | [`enrich-company`](skills/enrich-company/SKILL.md) | Look up a company profile by name, domain, LinkedIn URL, or ticker symbol. Returns a complete company profile including domain, employee size, location, revenue, industry, and other firmographic details. |
 | [`build-list`](skills/build-list/SKILL.md) | Build a list of people or companies by filtering on title, seniority, department, industry, company size, location, and more. Returns a structured table you can export. |
 | [`prospect`](skills/prospect/SKILL.md) | Describe your ideal customer in plain English and get a ranked table of decision-makers with verified contact data. |
-| [`verify-email`](skills/verify-email/SKILL.md) | Check whether an email address you already have is deliverable. Confirms format, checks the domain accepts mail, and probes the mailbox on the receiving mail server. Returns valid, invalid, catchall, or unknown. |
+| [`verify-email`](skills/verify-email/SKILL.md) | Check whether an email address you already have is deliverable, or verify a whole list before a send or a CRM import. Confirms format, checks the domain accepts mail, and probes the mailbox on the receiving mail server. Returns valid, invalid, catchall, or unknown for each address and, for a list, a count per status with what to do about each group. |
 | [`waterfall-enrich`](skills/waterfall-enrich/SKILL.md) | Fill the work emails, personal emails and phone numbers another contact data provider (ZoomInfo, Apollo.io, Lusha, Clay and others) left missing. Works on results in the conversation, an uploaded CSV or spreadsheet, or a new list, and shows a plan and credit estimate before any lookup. |
 
 ## Project Structure
