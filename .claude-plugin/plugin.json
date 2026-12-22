@@ -2,7 +2,7 @@
   "name": "rocketreach",
   "displayName": "RocketReach",
   "version": "0.3.1",
-  "description": "Find candidates, sales leads and decision-makers, and get their emails and phone numbers with a confidence grade. For recruiting and candidate sourcing, sales prospecting, lead and contact enrichment, email verification, and company research. Search 700M+ professional profiles by title, skills, employer, location and buying signals. Lookups can return work and personal email addresses, mobile numbers, direct dials and other phone numbers. Data from publicly available web pages, predictive internal technology, and vetted third-party providers. Processed on the basis of RocketReach's commercial interests in providing the database and customers' legitimate business interest in using it for lawful purposes, such as sales, marketing and recruitment. Opt out at rocketreach.co/remove-profile or privacy@rocketreach.co.",
+  "description": "RocketReach is a contact database for recruiting and sales: find candidates, leads and decision-makers among 700M+ professionals, and get verified emails and phone numbers where available. Search people by title, skills, employer and location, and 60M+ companies by industry, size, tech stack and buying signals, for candidate sourcing, sales prospecting, lead and contact enrichment, email verification and company research. Lookups can return work and personal email addresses, mobile numbers, direct dials and other phone numbers. Emails come with a confidence grade and, when known, a verification status; phone numbers come with a grade. Data from publicly available web pages, predictive internal technology, and vetted third-party providers. Processed on the basis of RocketReach's commercial interests in providing the database and customers' legitimate business interest in using it for lawful purposes, such as sales, marketing and recruitment. Opt out at rocketreach.co/remove-profile or privacy@rocketreach.co.",
   "author": {
     "name": "RocketReach",
     "url": "https://rocketreach.co"
@@ -30,7 +30,11 @@
     "contact data",
     "contact search",
     "find contacts",
+    "people search",
     "email finder",
+    "email lookup",
+    "verified email",
+    "verified contact data",
     "work email",
     "personal email",
     "phone numbers",

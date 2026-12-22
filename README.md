@@ -1,23 +1,24 @@
 # RocketReach MCP Plugin
 
-Find candidates, sales leads and decision-makers, and get their emails and phone numbers with a confidence grade, in Claude and other AI assistants that support the Model Context Protocol (MCP). [RocketReach](https://rocketreach.co) searches 700M+ professional profiles and millions of companies for recruiting, sales prospecting, lead enrichment and company research. Includes pre-built Agent Skills for finding, enriching and verifying contacts.
+[RocketReach](https://rocketreach.co) is a contact database for recruiting and sales. With this plugin, Claude and other AI assistants that support the Model Context Protocol (MCP) can find candidates, leads and decision-makers across 700M+ professionals and 60M+ companies, and get verified emails and phone numbers where available. It includes pre-built Agent Skills for building lists, enriching contacts and verifying emails.
 
-Person lookups can return work and personal email addresses, mobile numbers, direct dials and other phone numbers. See [where the data comes from and how to opt out](#data-sources-legal-basis-and-opt-out) and the [privacy policy](https://rocketreach.co/privacy).
+Person lookups can return work and personal email addresses, mobile numbers, direct dials and other phone numbers. Emails come with a confidence grade and, when known, a verification status; phone numbers come with a grade. See [where the data comes from and how to opt out](#data-sources-legal-basis-and-opt-out) and the [privacy policy](https://rocketreach.co/privacy).
 
 ## What it enables
 
-- **Source candidates** by title, skills, employer, years of experience, education, and location, then look up their contact details
+- **Source candidates** by title, skills, employer, years of experience, education, and location, then look up their available work and personal emails and mobile numbers
 - **Build prospect lists** of leads and decision-makers by title, seniority, industry, company size, and buying signals such as funding, hiring, and job changes
-- **Enrich leads and contacts** from a name and employer, LinkedIn URL, email address, or NPI number into work and personal emails, phone numbers, job history, and social profiles, for one person or up to 100 in one batch
-- **Verify email addresses** before you send to them
-- **Research companies** by industry, size, revenue, funding, location, and tech stack
+- **Enrich leads and contacts**: turn a name and employer, LinkedIn URL, email address, or NPI number into work and personal emails, phone numbers, job history, and social profiles, for one person or up to 100 in one batch
+- **Verify email addresses** before you send: each one comes back valid, invalid, catch-all, or unknown
+- **Research companies** and find target accounts by industry, size, revenue, funding, location, and tech stack
+- **Find US healthcare professionals** by NPI number, medical license, specialization, or credentials
 - Check your account and remaining credits
 - Look up the exact filter values a search accepts, so a guessed value doesn't quietly narrow or empty a search
 - Report results that look wrong, or send feedback, to the RocketReach team
 
 ## Example prompts
 
-- "Find senior data engineers in Austin who know Snowflake, then get contact details for the ones I choose"
+- "Find senior data engineers in Austin who know Snowflake, then get emails and mobile numbers for the ones I choose"
 - "Build a list of VPs of Marketing at US software companies with 500+ employees"
 - "Add emails and phone numbers to this spreadsheet of leads"
 - "Which US software companies had funding news in the last month?"
