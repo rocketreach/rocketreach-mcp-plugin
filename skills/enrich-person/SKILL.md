@@ -1,11 +1,12 @@
 ---
 name: enrich-person
-description: Look up a person's profile by name, email, phone, LinkedIn URL, NPI number, or name + employer. Returns their profile and verified contact info (emails, phones)
+description: Look up one person, or enrich a list, CSV or spreadsheet of people, by LinkedIn URL, name + employer, email, phone, NPI number or RocketReach ID. Returns each person's profile and verified contact info (emails, phones). For a list, returns the same rows in the same order with contact columns added, a mark on rows with no match and a flag for possible job changes. Use when the user asks to enrich, fill in or append emails or phone numbers for a person, a sourcing sheet, a lead list or a set of LinkedIn URLs. Not for filling gaps another provider left (use waterfall-enrich) or building a list from criteria (use build-list).
 ---
 
 # Enrich Person
 
 Take an identifier for a single person and return their RocketReach profile with contact info.
+For several people at once (a pasted table, a CSV or spreadsheet, a set of LinkedIn URLs), follow [Enriching a list](#enriching-a-list) instead of the workflow below.
 
 ## Input
 
@@ -25,6 +26,8 @@ Examples:
 - `/rocketreach:enrich-person +12076717456`
 - `/rocketreach:enrich-person Jamie Gullbrand at RocketReach`
 - `/rocketreach:enrich-person Jamie Gullbrand at www.rocketreach.co`
+- `/rocketreach:enrich-person candidates.csv - personal emails and mobiles, and flag anyone who changed jobs`
+- `/rocketreach:enrich-person Fill in the work email and direct dial for each lead in this list` (rows pasted below)
 
 ## Workflow
 
@@ -49,6 +52,33 @@ Examples:
    - Phone Credit - When a phone is returned
    - Enrich Credit - When the contact exists in our database
 7. **Format the contact card.** Use the output template below.
+
+## Enriching a list
+
+Use this path when the user gives several people at once. The user's rows come back in the same order with contact columns added; no row is dropped.
+
+1. **Read the rows and map the columns.** Find the columns that identify a person: LinkedIn URL, name, company, email, NPI number or RocketReach ID. Show the mapping and the first three rows, and let the user correct it.
+   - A row needs a LinkedIn URL, a name plus company, an email, an NPI number or a RocketReach ID. List the rows that have none of these as skipped, so the user can add details.
+   - Rows that identify the same person share one lookup; fill each of them from its result.
+2. **Ask what to fill, once,** if the user hasn't said: work emails, personal emails, phones, or any mix. Offer "mobile only" when the user mentions mobiles.
+3. **Call account.** Note `credit_model`, which lookup credit types are issued (`allocated` > 0) and how many remain.
+4. **Preview what is on file.** On a legacy account searches cost nothing, so do this by default. On a Universal Credits account (`credit_model: universal`) each search that returns results is charged: skip this step unless the user asks for it, and say that it is charged.
+   - Match the rows with person_search. Pass the LinkedIn URLs together as `link` (up to 100 per call, `page_size: 100`). For a row without a URL, search the `name` in quotes plus `current_employer`, `page_size: 3`.
+   - From each match's `teaser`, note whether a work email (`professional_emails`), a personal email (`personal_emails`) or a phone (`phones`) is on file. To tell mobiles from other phones, search the matched profile `id`s with `contact_method: "mobile"`.
+   - If the user asked about job changes, search the matched `id`s with `job_change_signal: ["Company Change::three_months", "Promotion::three_months"]` and flag whoever comes back.
+   - A row with no match, or with several plausible matches for a name, is not a failure. Mark it, and still send it to the lookup if it has a LinkedIn URL or an email.
+5. **Confirm one plan.** Show the counts, the credit type and the balance, and wait for "go". For example:
+
+   > 20 rows: 19 matched, 1 skipped (no LinkedIn URL or company). 12 have a personal email on file and 9 a mobile; 3 changed jobs in the last three months. Looking up all 19 uses Premium credits (1,240 left), and a lookup is charged only when it finds an A/A- email or phone. Go, or only the 14 with something on file?
+
+   - Use the cheapest issued credit type that returns what the user asked for: `standard_lookup` for emails only, `phone_lookup` for phones only, `premium_lookup` for both. With only `standard_lookup` credits, say that phones can't be filled.
+   - Say when the balance is lower than the lookups planned, and that each charged lookup also uses 1 person_export credit if the user's plan issues them.
+   - Do not look anyone up before the user answers.
+6. **Run the lookup.** Call bulk_person_lookup once per 100 people, with one query per person and `lookup_type` set on each query. Identify each person by the strongest identifier available: the profile ID matched in step 4, then LinkedIn URL, email, NPI number, name + employer. If the user names a list to save the contacts to, pass it as `profile_list_name`.
+   - The batch returns `status: pending` with an `rr_request_id`. Poll check_person_status with that `rr_request_id` every 3-5 seconds (respect `retry_after_seconds`) for up to 90 seconds. Then report what has finished, and include the `rr_request_id` so the user can ask for the pending rows later.
+   - If a call fails partway (`insufficient_credits`, a rate limit), stop, report what finished and keep the results so far.
+   - For more than about 500 people, suggest Upload List in the RocketReach web app or the RocketReach API instead, because MCP lookups are rate-limited.
+7. **Return the same rows.** Use the list output template below.
 
 ## Output
 
@@ -75,16 +105,33 @@ Lead with a header line, then present the returned fields below. Not every field
 
 Pick the "best" of each directly from the dedicated fields: Best Work Email = recommended_professional_email, Best Personal Email = recommended_personal_email, Best Phone = the entry in phones[] flagged recommended. List every other entry from emails[] (split by type: professional vs personal) and phones[] in the matching "Other" row. Each email in emails[] carries a type (professional / personal) and a grade - always show the email grade (A / A- / B).
 
+## Output - List
+
+Lead with one line: `[N] rows: [x] enriched, [y] no contact data found, [z] no match, [s] skipped. Credits used: [n].`
+
+Then the user's own columns, in their order, followed by only the columns they asked to fill:
+
+| [the user's columns] | Match | Work email (grade) | Personal email (grade) | Phone (type) | Current company | Note |
+| --- | --- | --- | --- | --- | --- | --- |
+| | matched / no match / skipped | | | | | |
+
+- Work email = recommended_professional_email. Personal email = recommended_personal_email. Phone = the entry in phones[] flagged recommended, or the best mobile when the user asked for mobiles only.
+- Leave a cell empty when nothing was found; never guess a value or fill one from general knowledge.
+- Note: `possible job change` when RocketReach's current employer differs from the company on the user's row, or when the job-change search in step 4 flagged the person; `pending` for a lookup that hadn't finished.
+- In Claude Code, also save the table as a CSV next to the input file, under a new name. Never overwrite the user's file.
+- Say that the lookups are saved to the user's RocketReach My Contacts.
+
 ## Next Steps
 
 - `/rocketreach:enrich-company`: look up the contact's employer for firmographic detail.
 - `/rocketreach:build-list`: find more people at the same company or in the same role.
 - `/rocketreach:prospect`: build a ranked list of similar prospects.
+- `/rocketreach:verify-email`: check an address before sending to it.
 
 ## Notes
 
 - **Asynchronous lookups.** Some lookups resolve immediately; others return pending and require polling via check_person_status. Typical resolution is a few seconds. The workflow handles both.
-- **Several people at once.** This skill enriches one person. If the user gives a list, call account, then tell the user the projected cost for the whole list (1 lookup credit per person, plus 1 person_export credit each if their plan has them) and their balance, and wait for them to confirm. Then call bulk_person_lookup once with one query per person (up to 100) instead of repeating person_lookup, and poll check_person_status with the returned `rr_request_id` for up to 60 seconds. Report the credits actually charged, which can be lower than the projection (step 6 lists when a lookup is charged).
+- **Several people at once.** Use [Enriching a list](#enriching-a-list): one plan, one confirmation and one bulk_person_lookup per 100 people instead of repeated person_lookup calls. Report the credits actually charged, which can be lower than the plan (step 6 of the single-person workflow lists when a lookup is charged).
 - **Credit asymmetry.** person_export is silently skipped if not issued on the user's plan — the lookup still succeeds, but the reported cost should reflect what was actually charged (1 lookup credit only in that case).
 - **Healthcare data presence varies.** NPI, specialization, and credentials are populated only when the resolved person is in RocketReach's US healthcare data set. Their absence is not an error.
 - **Host-level prompts.** The person_lookup tool is marked destructiveHint: true, so the AI client will prompt the user for permission before the lookup call. This is the per-call safety net; the skill should narrate it cleanly rather than try to suppress it.
