@@ -129,6 +129,7 @@ These skills build on the RocketReach MCP tools above and are invoked as `/rocke
 | [`prospect`](skills/prospect/SKILL.md) | Describe your ideal customer in plain English and get a ranked table of decision-makers with verified contact data. |
 | [`verify-email`](skills/verify-email/SKILL.md) | Check whether an email address you already have is deliverable. Confirms format, checks the domain accepts mail, and probes the mailbox on the receiving mail server. Returns valid, invalid, catchall, or unknown. |
 | [`waterfall-enrich`](skills/waterfall-enrich/SKILL.md) | Fill the work emails, personal emails and phone numbers another contact data provider (ZoomInfo, Apollo.io, Lusha, Clay and others) left missing. Works on results in the conversation, an uploaded CSV or spreadsheet, or a new list, and shows a plan and credit estimate before any lookup. |
+| [`map-leadership`](skills/map-leadership/SKILL.md) | Map who leads a function at several companies for an executive search. Returns one leadership map with each leader's title, level, company, whether they are new in role and which contact details are on file, asks before any lookup, then adds time in role and verified contact details for the people you pick. |
 
 ## Project Structure
 
@@ -146,7 +147,8 @@ These skills build on the RocketReach MCP tools above and are invoked as `/rocke
 │   ├── build-list/SKILL.md
 │   ├── prospect/SKILL.md
 │   ├── verify-email/SKILL.md
-│   └── waterfall-enrich/SKILL.md
+│   ├── waterfall-enrich/SKILL.md
+│   └── map-leadership/SKILL.md
 ├── .mcp.json           # Direct HTTP server registration (Claude / Codex)
 ├── mcp.json            # Direct HTTP server registration (Cursor)
 ├── gemini-extension.json  # Gemini CLI extension manifest and server registration
