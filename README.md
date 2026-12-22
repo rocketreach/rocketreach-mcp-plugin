@@ -1,17 +1,27 @@
 # RocketReach MCP Plugin
 
-Use [RocketReach](https://rocketreach.co) contact and company data from LLM clients that support the Model Context Protocol (MCP). Includes pre-built Agent Skills that teach AI assistants how to find, enrich, and prospect contacts and companies using RocketReach's data and tools.
+Find candidates, sales leads and decision-makers, and get their emails and phone numbers with a confidence grade, in Claude and other AI assistants that support the Model Context Protocol (MCP). [RocketReach](https://rocketreach.co) searches 700M+ professional profiles and millions of companies for recruiting, sales prospecting, lead enrichment and company research. Includes pre-built Agent Skills for finding, enriching and verifying contacts.
+
+Person lookups can return work and personal email addresses, mobile numbers, direct dials and other phone numbers. See [where the data comes from and how to opt out](#data-sources-legal-basis-and-opt-out) and the [privacy policy](https://rocketreach.co/privacy).
 
 ## What it enables
 
-- Search people by name, title, company, location, and other filters
-- Search companies by name, domain, and firmographics
-- Enrich a person into verified emails, phone numbers, and social profiles, or up to 100 people in one batch
-- Enrich a company with size, industry, location, and other firmographics
-- Verify whether an email address is deliverable before you send to it
+- **Source candidates** by title, skills, employer, years of experience, education, and location, then look up their contact details
+- **Build prospect lists** of leads and decision-makers by title, seniority, industry, company size, and buying signals such as funding, hiring, and job changes
+- **Enrich leads and contacts** from a name and employer, LinkedIn URL, email address, or NPI number into work and personal emails, phone numbers, job history, and social profiles, for one person or up to 100 in one batch
+- **Verify email addresses** before you send to them
+- **Research companies** by industry, size, revenue, funding, location, and tech stack
 - Check your account and remaining credits
 - Look up the exact filter values a search accepts, so a guessed value doesn't quietly narrow or empty a search
 - Report results that look wrong, or send feedback, to the RocketReach team
+
+## Example prompts
+
+- "Find senior data engineers in Austin who know Snowflake, then get contact details for the ones I choose"
+- "Build a list of VPs of Marketing at US software companies with 500+ employees"
+- "Add emails and phone numbers to this spreadsheet of leads"
+- "Which US software companies had funding news in the last month?"
+- "Check whether this email address is deliverable before I send to it"
 
 ## Installation
 
@@ -101,10 +111,10 @@ Anyone listed in RocketReach can remove their profile at [rocketreach.co/remove-
 
 | Tool | What it does | Credits |
 | --- | --- | --- |
-| `person_search` | Search people by title, employer, seniority, department, skills, education, location, healthcare fields, and buyer signals. Returns profile previews without contact info. | None |
+| `person_search` | Search people by title, employer, seniority, department, skills, education, location, healthcare fields, and buyer signals. Returns profile previews with contact details masked: email domains, and phone numbers without their last four digits. | None |
 | `company_search` | Search companies by name, domain, industry, size, revenue, funding, location, tech stack, and buyer signals. | None |
 | `list_filter_values` | List the exact values a faceted search field accepts (industry, department, management level, country, state, location, and the signal fields). A guessed value can quietly return fewer results or none. | None |
-| `person_lookup` | Get a person's verified emails, phone numbers, and profile by profile ID, email, LinkedIn URL, NPI number, or name plus employer. Adds them to My Contacts. | 1 lookup credit, plus 1 `person_export` credit if your plan has them |
+| `person_lookup` | Get a person's emails (work and personal) and phone numbers (including mobile), each with a confidence grade, and their profile by profile ID, email, LinkedIn URL, NPI number, or name plus employer. Adds them to My Contacts. | 1 lookup credit, plus 1 `person_export` credit if your plan has them |
 | `bulk_person_lookup` | Look up as many as 100 people in one call, using the same identifiers as `person_lookup`. Adds them to My Contacts. | Each person is charged like a `person_lookup` |
 | `check_person_status` | Check on person lookups that came back pending, including every profile in a bulk batch. | None |
 | `company_lookup` | Get full company details, including description, industry, size, revenue, tech stack, and social links. Adds the company to My Companies. | 1 `company_export` credit |
